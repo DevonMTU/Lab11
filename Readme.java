@@ -11,6 +11,7 @@ public class Readme {
     private String description;
     private List<String> requirements;
     private String command;
+    private String FileName;
 
     /**
      * Get the title of the readme.
@@ -30,9 +31,9 @@ public class Readme {
         this.title = title;
     }
 
-    /**
+    /**setFileName
      * Get the description of the readme
-     *
+     *import java.io.getFileName;
      * @return the description
      */
     public String getDescription() {
@@ -104,6 +105,20 @@ public class Readme {
         return command;
     }
 
+
+public void setFileName(String FileName) {
+        this.FileName = FileName;
+    }
+
+    /**
+     * Get the run command of the readme
+     *
+     * @return the command
+     */
+    public String getFileName() {
+        return FileName;
+    }
+    
     @Override
     public String toString() {
         String output = "";

@@ -4,9 +4,8 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
 public class Problem1 {
-
+static String file;
     public static List<String> getNextLinesUntilTwoBlanks(Scanner scanner) {
 
         // Create an array list to hold all the lines.
@@ -56,13 +55,19 @@ public class Problem1 {
             List<String> requirements = getNextLinesUntilTwoBlanks(scanner);
             readme.setRequirements(requirements);
 
+            
+             System.out.println("Enter the FileName of the Project");
+            readme.setFileName(scanner.nextLine());
+               file = readme.getFileName();
+               
+
             // Read the command to run the project.
             System.out.println("Type the command to run the project: ");
             String command = scanner.nextLine().strip();
             readme.setCommand(command);
         }
-
-        File readmeFile = new File("README.md");
+  
+        File readmeFile = new File(file );
         try (PrintWriter printWriter = new PrintWriter(readmeFile)) {
             printWriter.print(readme);
         }
